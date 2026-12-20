@@ -136,7 +136,11 @@ class Component extends DCLogic {
     this.setState({ navNarrow: this._navMq.matches });
     const q = new URLSearchParams(location.search).get('profil');
     const map = { 'operateur': 'operateur', 'co-operateur': 'operateur', 'co_operateur': 'operateur', 'prestataire': 'prestataire' };
-    if (q && map[q]) this.setState({ profile: map[q] });
+    if (q && map[q]) {
+      const trade = new URLSearchParams(location.search).get("metier");
+      const accepted = ["architecte_hmonp","architecte_interieur","designer_3d","decorateur","bureau_etudes","maitre_oeuvre","geometre","constructeur","entreprise_travaux","diagnostiqueur","fournisseur_materiaux","fournisseur_outillages","cuisiniste","commercialisateur","agent_immobilier","apporteur_affaires","notaire","avocat","commissaire_justice","expert_comptable","fiscaliste","commissaire_aux_comptes","courtier_financement","courtier_assurance","autre"];
+      this.setState({ profile: map[q], metier: q === "prestataire" && accepted.includes(trade) ? trade : "" });
+    }
     const els = Array.from(document.querySelectorAll('[data-reveal]'));
     els.forEach(e => { e.style.opacity = '0'; e.style.transform = 'translateY(22px)'; e.style.transition = 'opacity .7s ease, transform .7s cubic-bezier(.22,.61,.36,1)'; });
     this._io = new IntersectionObserver(entries => {

@@ -26,8 +26,10 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="assets/aoi-fonts.css">
   <link rel="stylesheet" href="assets/aoi-home-graphite.css">
-  <link rel="modulepreload" href="assets/aoi-film.js">
-  <script type="module" src="assets/aoi-home-graphite.js"></script>
+  <link rel="preload" as="image" href="assets/aoi-signal.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/aoi-signal.css?v=gravure1">
+  <script defer src="assets/aoi-signal.js?v=gravure1"></script>
+  <script type="module" src="assets/aoi-home-graphite.js?v=gravure1"></script>
   <link rel="stylesheet" href="assets/aoi-pastille.css">
   <script defer src="assets/aoi-pastille.js"></script>
 </head>
@@ -65,121 +67,73 @@
 
 <main id="contenu">
 
-<!-- ═════════ Film 3D ═════════ -->
-<section class="film" id="top" aria-labelledby="hero-title">
+<!-- ═════════ Film AOI Network ═════════ -->
+<section class="ao-scene" id="top" aria-labelledby="hero-title">
   <span id="reseau" class="anchor"></span>
-  <div class="film-sticky">
-    <div class="film-stage" id="film-stage"></div>
-    <img class="film-fallback" src="assets/blog-plans-principe-execution.webp" alt="" width="1600" height="893" decoding="async">
-    <div class="film-shade" aria-hidden="true"></div>
-    <div class="film-scrim" data-scrim="1" aria-hidden="true"></div>
-
-    <div class="film-overlay" id="film-overlay">
-      <p class="sr-only">Scène illustrative : un opérateur publie une consultation ; architecte, géomètre-expert, notaire, bureau d’études, courtier et agent immobilier répondent ; un maître d’œuvre et une entreprise générale publient à leur tour ; une entreprise de travaux et un constructeur réalisent le bâtiment ; le bilan est chiffré. L’opération et les personnages sont fictifs.</p>
-
-      <div class="lbl" data-label="operateur" aria-hidden="true"><div class="lbl-pill is-key"><span class="lbl-face" style="background-position:-23px -6px"></span><span class="lbl-txt"><b>Opérateur</b><i>Publie sa consultation</i></span></div><div class="lbl-stem"></div></div>
-      <div class="lbl" data-label="architecte" aria-hidden="true"><div class="lbl-pill"><span class="lbl-face" style="background-position:-103px -6px"></span><span class="lbl-txt"><b>Architecte</b><i>Conception · Permis</i></span></div><div class="lbl-stem"></div></div>
-      <div class="lbl" data-label="geometre" aria-hidden="true"><div class="lbl-pill"><span class="lbl-face lbl-face-photo" style="background-image:url(assets/avatar-geometre.png)"></span><span class="lbl-txt"><b>Géomètre-expert</b><i>Bornage · Division</i></span></div><div class="lbl-stem"></div></div>
-      <div class="lbl" data-label="notaire" aria-hidden="true"><div class="lbl-pill"><span class="lbl-face" style="background-position:-183px -6px"></span><span class="lbl-txt"><b>Notaire</b><i>Promesse · Actes</i></span></div><div class="lbl-stem"></div></div>
-      <div class="lbl" data-label="etudes" aria-hidden="true"><div class="lbl-pill"><span class="lbl-face" style="background-position:-263px -6px"></span><span class="lbl-txt"><b>Bureau d’études</b><i>Structure · Sols</i></span></div><div class="lbl-stem"></div></div>
-      <div class="lbl" data-label="courtier" aria-hidden="true"><div class="lbl-pill"><span class="lbl-face" style="background-position:-23px -126px"></span><span class="lbl-txt"><b>Courtier</b><i>Financement</i></span></div><div class="lbl-stem"></div></div>
-      <div class="lbl" data-label="agent" aria-hidden="true"><div class="lbl-pill"><span class="lbl-face" style="background-position:-103px -126px"></span><span class="lbl-txt"><b>Agent immobilier</b><i>Commercialisation</i></span></div><div class="lbl-stem"></div></div>
-      <div class="lbl" data-label="coop1" aria-hidden="true"><div class="lbl-pill is-key"><span class="lbl-face" style="background-position:-183px -126px"></span><span class="lbl-txt"><b>Maître d’œuvre</b><i>Publie pour son client</i></span></div><div class="lbl-stem"></div></div>
-      <div class="lbl" data-label="coop2" aria-hidden="true"><div class="lbl-pill is-key"><span class="lbl-face" style="background-position:-263px -126px"></span><span class="lbl-txt"><b>Entreprise générale</b><i>Consulte ses sous-traitants</i></span></div><div class="lbl-stem"></div></div>
-      <div class="lbl" data-label="builder" aria-hidden="true"><div class="lbl-pill"><span class="lbl-face lbl-face-builder"></span><span class="lbl-txt"><b>Entreprise de travaux</b><i>Gros œuvre · TCE</i></span></div><div class="lbl-stem"></div></div>
-      <div class="lbl" data-label="constructeur" aria-hidden="true"><div class="lbl-pill"><span class="lbl-face lbl-face-photo" style="background-image:url(assets/avatar-constructeur.png)"></span><span class="lbl-txt"><b>Constructeur</b><i>CCMI · Clés en main</i></span></div><div class="lbl-stem"></div></div>
-
-      <div class="ch ch-open" data-chapter="0" data-a="0" data-b="0.06">
-        <p class="kicker">Les bonnes rencontres font les grandes opérations</p>
-        <h1 id="hero-title">Un besoin. Des devis. <em>Une mission.</em></h1>
-        <p class="ch-open-lead">Opérateur, maître d’œuvre, architecte, bureau d’études ou entreprise : publiez votre consultation, pour vous ou pour votre client, et recevez des devis comparables de professionnels du secteur.</p>
-        <div class="ch-open-cta">
-          <a class="btn btn-lg" href="rejoindre.html?profil=operateur">Publier une consultation →</a>
-          <a class="ch-open-alt" href="rejoindre.html?profil=prestataire">Répondre aux appels d’offres →</a>
-        </div>
-        <p class="ch-open-free">Gratuit pour publier comme pour répondre · Sans abonnement</p>
-        <!-- 26/11/2026 : avant-première de l'opération du 92 (affichée jusqu'au 9 décembre). -->
-        <a class="ch-open-avp" id="avant-premiere" href="operation-92.html" hidden>
-          <span class="avp-point" aria-hidden="true"></span>
-          <span class="avp-txt"><b>Avant-première</b> · une opération à monter dans le 92 · <span class="avp-date">dossier le 2 décembre</span></span>
-          <span class="avp-fl" aria-hidden="true">→</span>
-        </a>
-        <div class="ch-open-cue"><span aria-hidden="true"></span>Faites défiler : une consultation, de la publication au chantier</div>
+  <div class="ao-view" aria-hidden="true">
+    <video id="ao-signal" width="1920" height="1080" muted loop playsinline preload="none" poster="assets/aoi-signal.webp" data-first="assets/aoi-visages.webp" data-rest="assets/aoi-equipe.webp" data-film="assets/aoi-missions.mp4" data-light="assets/aoi-missions-720.mp4"></video>
+    <div class="ao-cast"></div>
+    <canvas class="ao-signatures" width="1920" height="1080"></canvas>
+    <a class="ao-key" hidden tabindex="-1" aria-hidden="true" aria-label="Publier une consultation" href="rejoindre.html?profil=operateur"></a>
+  </div>
+  <p class="sr-only">Différents métiers apparaissent autour de la touche Publier. Pour son étude de structure, une architecte reçoit trois devis. Elle compare les prix et les délais, puis choisit un professionnel. Les profils et les offres illustrent le fonctionnement du réseau.</p>
+  <div class="ao-copy">
+    <div class="ao-overline">Appels d’offres privés <span></span> <b>Immobilier</b>
+      <div class="ao-missions" hidden>
+        <button type="button" class="ao-before" aria-label="Mission précédente">‹</button>
+        <label><i aria-hidden="true">01 / 09</i><select autocomplete="off" aria-label="Voir une autre mission"></select></label>
+        <button type="button" class="ao-after" aria-label="Mission suivante">›</button>
       </div>
-
-      <div class="ch ch-step" data-chapter="1" data-a="0.08" data-b="0.18">
-        <p class="kicker">01 — Un besoin</p>
-        <h2>Tout commence<br><em>par un besoin.</em></h2>
-        <p>Un opérateur publie sa consultation : le dossier, les lots, la date limite. En quelques minutes, sans frais.</p>
-      </div>
-      <div class="ch ch-step" data-chapter="2" data-a="0.2" data-b="0.33">
-        <p class="kicker">02 — Les bons métiers</p>
-        <h2>Les professionnels<br><em>sont alertés.</em></h2>
-        <p>Architectes, bureaux d’études, entreprises : chacun reçoit les consultations de ses départements et répond avec son prix. Les premiers devis arrivent en quelques heures.</p>
-      </div>
-      <div class="ch ch-step" data-chapter="3" data-a="0.36" data-b="0.47">
-        <p class="kicker">03 — Chacun publie</p>
-        <h2>Et chacun peut<br><em>publier à son tour.</em></h2>
-        <p>Le maître d’œuvre consulte pour son client, l’entreprise générale cherche ses sous-traitants, le bureau d’études ses renforts.</p>
-      </div>
-      <div class="ch ch-step" data-chapter="4" data-a="0.5" data-b="0.62">
-        <p class="kicker">04 — Le choix</p>
-        <h2>Des devis<br><em>comparables.</em></h2>
-        <p>Même dossier et mêmes informations pour tous : les devis se comparent côte à côte. Vous publiez pour un client ? Il accepte le devis en ligne, sans créer de compte.</p>
-      </div>
-      <div class="ch ch-step" data-chapter="5" data-a="0.65" data-b="0.79">
-        <p class="kicker">05 — Le chantier</p>
-        <h2>L’entreprise<br><em>entre en scène.</em></h2>
-        <p>Échéancier, jalons, paiement via AOI : l’entreprise est réglée à chaque étape et les relances de paiement partent toutes seules.</p>
-      </div>
-      <div class="ch ch-bilan" data-chapter="6" data-a="0.81" data-b="0.9">
-        <div class="ch-bilan-copy" data-zone="1">
-          <p class="kicker">06 — En option</p>
-          <h2>Chaque décision<br><em>est chiffrée.</em></h2>
-          <p>Le logiciel d’opération simule le bilan, suit les phases et partage le dossier avec l’équipe. 49 € HT par mois, sans engagement.</p>
-        </div>
-        <div class="hud" data-hud="1">
-          <div class="hud-head"><span>Bilan prévisionnel</span><span class="hud-tag">Simulation illustrative</span></div>
-          <dl class="hud-rows">
-            <div><dt>Acquisition</dt><dd><span data-count="1180000" data-a="0.815" data-b="0.86">0</span> €</dd></div>
-            <div><dt>Travaux</dt><dd><span data-count="640000" data-a="0.82" data-b="0.865">0</span> €</dd></div>
-            <div><dt>Honoraires et frais</dt><dd><span data-count="214000" data-a="0.825" data-b="0.87">0</span> €</dd></div>
-            <div class="hud-sep" aria-hidden="true"></div>
-            <div><dt>Prix de revient</dt><dd class="strong"><span data-count="2034000" data-a="0.825" data-b="0.87">0</span> €</dd></div>
-            <div><dt>Chiffre d’affaires · 6 lots</dt><dd class="strong"><span data-count="2450000" data-a="0.83" data-b="0.875">0</span> €</dd></div>
-          </dl>
-          <div class="hud-bar" aria-hidden="true"><div data-bar="1" data-a="0.83" data-b="0.875"><span style="width:48.2%"></span><span style="width:26.1%"></span><span style="width:8.7%"></span><span style="width:17%"></span></div></div>
-          <div class="hud-margin"><span>Marge prévisionnelle</span><strong><span data-count="416000" data-a="0.835" data-b="0.88">0</span> €</strong></div>
-          <p class="hud-pct">17,0 % du chiffre d’affaires</p>
-        </div>
-      </div>
-      <div class="ch ch-final" data-chapter="7" data-a="0.92" data-b="1">
-        <div class="ch-final-halo" aria-hidden="true"></div>
-        <p class="kicker">07 — Le réseau</p>
-        <h2>Une consultation<br><em>en appelle d’autres.</em></h2>
-        <p>Celui qui répond aujourd’hui publiera demain : chaque mission ouvre la suivante.</p>
-        <a class="btn btn-lg" href="#votre-place">Publier ou répondre : par ici →</a>
-      </div>
-
-      <div class="rail">
-        <span class="rail-num" data-chapter-num="1">00</span>
-        <div class="rail-track">
-          <div class="rail-line"><div data-rail="1"></div></div>
-          <button type="button" data-goto="0" aria-label="Ouverture" title="Ouverture" style="top:0%"><span></span></button>
-          <button type="button" data-goto="0.11" aria-label="Un besoin" title="Un besoin" style="top:11%"><span></span></button>
-          <button type="button" data-goto="0.26" aria-label="Les bons métiers" title="Les bons métiers" style="top:26%"><span></span></button>
-          <button type="button" data-goto="0.42" aria-label="Chacun publie" title="Chacun publie" style="top:42%"><span></span></button>
-          <button type="button" data-goto="0.56" aria-label="Le choix" title="Le choix" style="top:56%"><span></span></button>
-          <button type="button" data-goto="0.71" aria-label="Le chantier" title="Le chantier" style="top:71%"><span></span></button>
-          <button type="button" data-goto="0.85" aria-label="En option" title="En option" style="top:85%"><span></span></button>
-          <button type="button" data-goto="0.97" aria-label="Le réseau" title="Le réseau" style="top:97%"><span></span></button>
-        </div>
-        <span class="rail-end">07</span>
-      </div>
-      <p class="film-note">Scène illustrative · Opération et personnages fictifs</p>
     </div>
+    <h1 id="hero-title">Vous publiez.<br><em>Le réseau répond.</em></h1>
+    <p class="ao-intro"><span class="ao-scripts"><span class="am-active">Publiez votre projet et comparez les devis<br>de professionnels de l’immobilier.</span></span><button type="button" class="ao-for-me" aria-haspopup="dialog" aria-controls="ao-jobs" hidden>Et pour votre métier ? <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.35" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></button></p>
+    <div class="ao-actions">
+      <a class="btn" href="rejoindre.html?profil=operateur">Publier une consultation <span aria-hidden="true">→</span></a>
+      <a class="ao-reply" href="rejoindre.html?profil=prestataire">Répondre aux appels d’offres <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="ao-cost">Publication et réponse gratuites <i>·</i> Sans abonnement</p>
+  </div>
+  <a class="ao-discover" href="#votre-place">
+    <svg viewBox="0 0 16 24" width="14" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v21m-7-7 7 7 7-7"/></svg>
+    Découvrir le réseau
+  </a>
+  <div class="ao-playback" hidden>
+    <div class="ao-step" aria-hidden="true"><span>01</span> <b>Votre consultation</b></div>
+    <button class="ao-play" type="button" aria-label="Lire la vidéo">
+      <svg viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" stroke="#fff5" stroke-width="1"/>
+        <circle class="ao-meter" cx="24" cy="24" r="21" pathLength="1" stroke="#ff9665" stroke-width="1.8" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 24 24)"/>
+        <path class="ao-tri" d="M20 17L31 24 20 31Z" fill="currentColor"/>
+        <path class="ao-bars" d="M21 18v12m6-12v12" stroke="currentColor" stroke-width="2.3"/>
+      </svg>
+    </button>
   </div>
 </section>
+<dialog id="ao-jobs" class="aj" aria-labelledby="aj-title">
+  <button type="button" class="aj-x" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  <div class="aj-split">
+    <div class="aj-index">
+      <div class="aj-search">
+        <h2 id="aj-title">Votre métier <em>sur AOI</em></h2>
+        <label><svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" autocomplete="off" spellcheck="false" aria-label="Rechercher un métier" placeholder="Architecte, électricien, notaire…"></label>
+      </div>
+      <div class="aj-list"></div>
+    </div>
+    <div class="aj-detail">
+      <button type="button" class="aj-back">← &nbsp; Tous les métiers</button>
+      <div class="aj-content">
+        <div class="aj-emblem" aria-hidden="true"><div class="aj-face"></div><i></i></div>
+        <div class="aj-text" aria-live="polite" aria-atomic="true">
+          <h3 tabindex="-1"></h3>
+          <div class="aj-link"><h4></h4><p></p></div>
+          <div class="aj-link"><h4></h4><p></p></div>
+        </div>
+        <div class="aj-last"><a class="btn" href="rejoindre.html?profil=prestataire">Créer mon compte <span aria-hidden="true">→</span></a><span>Exemple fictif</span></div>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <!-- ═════════ À chacun sa place ═════════ -->
 <section class="sec sec-light place" id="votre-place" aria-labelledby="place-title">
