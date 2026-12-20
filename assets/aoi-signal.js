@@ -14,10 +14,10 @@
   const phases = ['Votre consultation', 'Le réseau répond', 'Les devis', 'Votre choix']
   const unit = n => Math.min(1,Math.max(0,n))
   let wantsPlay = !(reduced.matches || dataSaver)
-  let viewport = true, last = -1, painting = false, failed = false
+  let viewport = true, last = -1, failed = false
   const popup=document.getElementById('ao-jobs')
   const canvas=scene.querySelector('.ao-signatures')
-  const ink=canvas.getContext('2d')
+  const ink=canvas.getContext('2d',{alpha:false})
 const missions=[
   {
     key:'Structure', title:'Étude de structure',
@@ -570,7 +570,7 @@ function drawCards(c,f,idx,atlases,isBrowser){
  }
 }
 
-  let round=0,previousTime=-1,hasNames=false
+  let round=0,previousTime=-1
   const groups=[
   'Opérations immobilières','Architecture et conception','Études et travaux','Fournitures et équipements','Vente et commercialisation','Droit et finance'
 ]
@@ -908,7 +908,47 @@ const roles=[
     dy = (vh - 1080 * scale) * pos[1]
     Object.assign(canvas.style,{left:dx+'px',top:dy+'px',width:1920*scale+'px',height:1080*scale+'px'})
   }
+  // Le film reste dans la page pour la lecture native, le chargement et l’affiche.
+  // Une fois décodée, chaque image et ses éléments sont peints en une seule passe.
+  canvas.style.zIndex='auto'
+  canvas.style.visibility='hidden'
+  let composite=false
+  let useFrames=typeof VideoFrame==='function'
+  const nativeClock=typeof film.requestVideoFrameCallback==='function' && typeof film.cancelVideoFrameCallback==='function'
+  let pending=null
   function paint(time) {
+    if(!failed && (film.seeking || (film.hasAttribute('src') && film.readyState<2)))return
+    let decoded=null
+    const dynamic=!failed && time>=2.36 && time<13.45
+    if(dynamic && useFrames){
+      try{
+        decoded=new VideoFrame(film)
+        // Les dates des images sont exprimées en microsecondes.
+        const pts=decoded.timestamp/1000000
+        if(Number.isFinite(pts) && Math.abs(pts-time)<.35)time=pts
+      }catch{useFrames=false}
+    }
+    const frame=failed?0:Math.min(359,Math.max(0,Math.floor(24*time+.005)))
+    if(!failed && frame===lastPaint && dynamic===composite){decoded?.close();return}
+    try {
+      if(!failed && previousTime>13 && time<2)advance()
+      previousTime=time
+      if(ink){
+        if(dynamic){
+          // Conserver les tracés, les textes et les portraits en 1920 × 1080,
+          // y compris si le fond mobile est décodé en 1280 × 720.
+          // Le fond opaque remplace intégralement la dernière image et ses inscriptions.
+          ink.drawImage(decoded||film,0,0,1920,1080)
+          if(frame>=62 && frame<=317)drawCards(ink,frame,round,atlas,true)
+          if(frame>=80 && frame<=152)engraveRoles(ink,frame,round,scale<.51,'Manrope')
+        }
+        if(composite!==dynamic){
+          canvas.style.visibility=dynamic?'visible':'hidden'
+          composite=dynamic
+        }
+      }
+      lastPaint=frame
+    } finally { decoded?.close() }
     const current = time < 2.54 || time >= 12.63 ? 0 : time < 7.16 ? 1 : time < 10.46 ? 2 : 3
     if (current !== last) {
       film.parentNode.classList.toggle('is-connected', current === 1 || current === 2)
@@ -918,18 +958,6 @@ const roles=[
     }
     dial.style.strokeDashoffset = 1 - unit(time / 15)
     // La touche est un second accès au même lien, uniquement lorsqu'elle est visible.
-    const frame=failed?0:Math.min(359,Math.floor(24*time+.005))
-    if(previousTime>13&&time<2)advance()
-    previousTime=time
-    if(ink&&frame!==lastPaint){
-      if(hasNames)ink.clearRect(0,0,1920,1080)
-      hasNames=frame>=62&&frame<=317
-      if(hasNames){
-        drawCards(ink,frame,round,atlas,true)
-        if(frame>=80&&frame<=152)engraveRoles(ink,frame,round,scale<.51,'Manrope')
-      }
-      lastPaint=frame
-    }
     const hull = track[frame]
     if (!hull || !CSS.supports('clip-path','polygon(0 0, 0 1px, 1px 0)')) {
       key.hidden = true
@@ -942,18 +970,27 @@ const roles=[
     key.style.clipPath = 'polygon(' + pts.join(',') + ')'
     key.hidden = false
   }
-  function loop(now,meta) {
+  // Un seul rappel en attente, même après pause, retour d’onglet ou défilement.
+  function schedule(){
+    if(pending!==null || failed || film.paused || !viewport || document.hidden)return
+    pending=nativeClock?film.requestVideoFrameCallback(loop):requestAnimationFrame(loop)
+  }
+  function unschedule(){
+    if(pending===null)return
+    if(nativeClock)film.cancelVideoFrameCallback(pending)
+    else cancelAnimationFrame(pending)
+    pending=null
+  }
+  function loop(now,meta){
+    pending=null
+    schedule()
     paint(meta?.mediaTime ?? film.currentTime)
-    painting = !film.paused && viewport && !document.hidden
-    if (painting) {
-      if ('requestVideoFrameCallback' in film) film.requestVideoFrameCallback(loop)
-      else requestAnimationFrame(loop)
-    }
   }
   function showState() {
     toggle.classList.toggle('is-on', !film.paused)
     toggle.setAttribute('aria-label', film.paused ? 'Lire la vidéo' : 'Mettre la vidéo en pause')
-    if (!film.paused && !painting) loop()
+    if(film.paused)unschedule()
+    else schedule()
   }
   function manage() {
     if (failed) return
@@ -970,8 +1007,13 @@ const roles=[
   film.addEventListener('play',showState)
   film.addEventListener('playing',showState)
   film.addEventListener('pause',showState)
-  film.addEventListener('seeked',() => paint(film.currentTime))
+  film.addEventListener('loadeddata',()=>paint(film.currentTime))
+  film.addEventListener('seeked',()=>{paint(film.currentTime);schedule()})
+  canvas.addEventListener('contextrestored',()=>{
+    lastPaint=-1;paint(film.currentTime);schedule()
+  })
   film.addEventListener('error',() => {
+    unschedule()
     switcher.hidden=true; failed = true
     control.hidden = true
     film.style.visibility = 'hidden'
@@ -979,6 +1021,7 @@ const roles=[
   })
   toggle.addEventListener('click',() => { wantsPlay = film.paused; manage() })
   const resize = () => { lastPaint=-1;updateLayout(); paint(film.currentTime) }
+  document.fonts?.ready.then(resize)
   window.addEventListener('resize',resize,{passive:true})
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(film)
   document.addEventListener('visibilitychange',manage)
