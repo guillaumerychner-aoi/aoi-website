@@ -1,19 +1,8 @@
 // AOI Network — accueil « graphite » : comportements de la page (vanilla, module ES).
-// Le film 3D est chargé à part (assets/aoi-film.js) ; s'il échoue, une image fixe le remplace.
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const safe = (label, fn) => { try { fn(); } catch (err) { console.warn(`[AOI] ${label}`, err); } };
-
-/* ── Film 3D ── */
-safe('film', () => {
-  const section = $('#top'), host = $('#film-stage'), overlay = $('#film-overlay');
-  const fallback = err => { console.warn('[AOI] Film 3D indisponible, image fixe affichée.', err); section.classList.add('is-fallback'); };
-  import('./aoi-film.js')
-    .then(m => m.createFilm({ host, section, overlay, getProps: () => ({ glow: 1, quality: 'Haute' }) }))
-    .then(film => { window.AOIFilmInstance = film; })
-    .catch(fallback);
-});
 
 /* ── En-tête : masqué au scroll vers le bas, affiché vers le haut ── */
 const header = $('#site-header');
@@ -57,7 +46,7 @@ safe('smooth', () => {
   };
   window.addEventListener('wheel', e => {
     if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    if (!menu.hidden) return; // le menu plein écran garde son défilement natif
+    if (!menu.hidden || document.querySelector('#ao-jobs[open]')) return; // le menu plein écran garde son défilement natif
     e.preventDefault();
     let d = e.deltaY; if (e.deltaMode === 1) d *= 40; else if (e.deltaMode === 2) d *= window.innerHeight;
     if (!raf) cur = tgt = window.scrollY;
